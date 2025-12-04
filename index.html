@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bono 100% - Baireslots</title>
+  <meta name="description" content="Reclamá tu bono de bienvenida 100%. Atención personalizada por WhatsApp.">
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+    }
+    .hero a {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* 🌟 cambia todo -> imagen full screen */
+      animation: shine 3s infinite alternate;
+    }
+    @keyframes shine {
+      from { filter: brightness(1); }
+      to   { filter: brightness(1.15); }
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      border-radius: 50%;
+      padding: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      z-index: 50;
+      animation: pulse 1.5s infinite;
+    }
+    .whatsapp-float img {
+      width: 60px;
+      height: 60px;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+  </style>
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1731751624180n364');
+    fbq('track', 'PageView');
+  </script>
+</head>
+<body>
+
+<div class="hero">
+  <a href="https://ibb.co/DHt4wPdf" onclick="confirmarWhatsApp(event)">
+    <img src="https://i.ibb.co/HfV7GLZT/45454.png" alt="45454" border="0">
+  </a>
+</div>
+
+<a href="#" class="whatsapp-float" onclick="confirmarWhatsApp(event)">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<script>
+function confirmarWhatsApp(event) {
+  event.preventDefault();
+  if (confirm('¿Querés abrir WhatsApp para reclamar tu bono del 100%?')) {
+    fbq('trackCustom', 'WhatsAppConfirmado');
+    window.location.href = 'https://wa.me/54911257775562?text=Quiero%20reclamar%20mi%20bono%20del%20100%25';
+  }
+}
+</script>
+
+</body>
+</html>
